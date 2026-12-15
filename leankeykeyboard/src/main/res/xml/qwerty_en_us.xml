@@ -13,7 +13,8 @@
         <Key android:codes="56" android:popupKeyboard="@xml/shift_8" android:keyLabel="8" />
         <Key android:codes="57" android:popupKeyboard="@xml/shift_9" android:keyLabel="9" />
         <Key android:codes="48" android:popupKeyboard="@xml/shift_0" android:keyLabel="0" />
-        <Key android:codes="-5" android:keyEdgeFlags="right" android:keyLabel="@string/keyboardview_keycode_delete" android:keyIcon="@drawable/ic_ime_delete" />
+        <Key android:codes="-5" android:keyLabel="@string/keyboardview_keycode_delete" android:keyIcon="@drawable/ic_ime_delete" />
+        <Key android:codes="35" android:keyLabel="#" android:keyEdgeFlags="right" />
     </Row>
     <Row>
         <Key android:codes="113" android:popupKeyboard="@xml/shift_q" android:keyEdgeFlags="left" android:keyLabel="q" />
@@ -26,33 +27,36 @@
         <Key android:codes="105" android:popupKeyboard="@xml/accent_i" android:keyLabel="i" />
         <Key android:codes="111" android:popupKeyboard="@xml/accent_o" android:keyLabel="o" />
         <Key android:codes="112" android:popupKeyboard="@xml/shift_p" android:keyLabel="p" />
-        <Key android:codes="64"  android:keyEdgeFlags="right" android:keyLabel="\@" />
+        <Key android:codes="64" android:keyLabel="@" />
+        <Key android:codes="63" android:keyLabel="?" android:keyEdgeFlags="right" />
     </Row>
     <Row>
-        <Key android:codes="97"  android:popupKeyboard="@xml/accent_a" android:keyEdgeFlags="left" android:keyLabel="a" />
+        <Key android:codes="97" android:popupKeyboard="@xml/accent_a" android:keyEdgeFlags="left" android:keyLabel="a" />
         <Key android:codes="115" android:popupKeyboard="@xml/accent_s" android:keyLabel="s" />
         <Key android:codes="100" android:popupKeyboard="@xml/accent_d" android:keyLabel="d" />
-        <Key android:codes="102" android:popupKeyboard="@xml/shift_f"  android:keyLabel="f" />
+        <Key android:codes="102" android:popupKeyboard="@xml/shift_f" android:keyLabel="f" />
         <Key android:codes="103" android:popupKeyboard="@xml/accent_g" android:keyLabel="g" />
-        <Key android:codes="104" android:popupKeyboard="@xml/shift_h"  android:keyLabel="h" />
-        <Key android:codes="106" android:popupKeyboard="@xml/shift_j"  android:keyLabel="j" />
+        <Key android:codes="104" android:popupKeyboard="@xml/shift_h" android:keyLabel="h" />
+        <Key android:codes="106" android:popupKeyboard="@xml/shift_j" android:keyLabel="j" />
         <Key android:codes="107" android:popupKeyboard="@xml/accent_k" android:keyLabel="k" />
         <Key android:codes="108" android:popupKeyboard="@xml/accent_l" android:keyLabel="l" />
-        <Key android:codes="95"  android:keyLabel="_" />
-        <Key android:codes="47"  android:popupKeyboard="@xml/accent_slash" android:keyEdgeFlags="right" android:keyLabel="/" />
+        <Key android:codes="95" android:keyLabel="_" />
+        <Key android:codes="47" android:popupKeyboard="@xml/accent_slash" android:keyLabel="/" />
+        <Key android:codes="39" android:keyLabel="'" android:keyEdgeFlags="right" />
     </Row>
     <Row>
         <Key android:codes="122" android:popupKeyboard="@xml/accent_z" android:keyEdgeFlags="left" android:keyLabel="z" />
         <Key android:codes="120" android:popupKeyboard="@xml/shift_x" android:keyLabel="x" />
-        <Key android:codes="99"  android:popupKeyboard="@xml/accent_c" android:keyLabel="c" />
+        <Key android:codes="99" android:popupKeyboard="@xml/accent_c" android:keyLabel="c" />
         <Key android:codes="118" android:popupKeyboard="@xml/shift_v" android:keyLabel="v" />
-        <Key android:codes="98"  android:popupKeyboard="@xml/shift_b" android:keyLabel="b" />
+        <Key android:codes="98" android:popupKeyboard="@xml/shift_b" android:keyLabel="b" />
         <Key android:codes="110" android:popupKeyboard="@xml/accent_n" android:keyLabel="n" />
         <Key android:codes="109" android:popupKeyboard="@xml/shift_m" android:keyLabel="m" />
         <Key android:codes="58" android:popupKeyboard="@xml/accent_slash" android:keyLabel=":" />
         <Key android:codes="46" android:popupKeyboard="@xml/accent_slash" android:keyLabel="." />
         <Key android:codes="44" android:popupKeyboard="@xml/accent_slash" android:keyLabel="," />
-        <Key android:codes="-101" android:popupKeyboard="@xml/accent_https" android:keyLabel="URL" android:keyWidth="40dip" android:keyEdgeFlags="right" />
+        <Key android:codes="-101" android:popupKeyboard="@xml/accent_https" android:keyLabel="URL" android:keyWidth="40dip" />
+        <Key android:codes="59" android:keyLabel=";" android:keyEdgeFlags="right" />
     </Row>
     <Row android:rowEdgeFlags="bottom">
         <Key android:codes="-2" android:keyEdgeFlags="left" android:keyLabel="@string/keyboardview_keycode_mode_change" android:keyIcon="@drawable/ic_ime_symbols" />
@@ -62,6 +66,7 @@
         <Key android:codes="33" android:keyLabel="!" />
         <Key android:codes="-7" android:keyLabel="@string/keyboardview_keycode_voice" android:keyIcon="@drawable/ic_ime_voice" android:popupKeyboard="@xml/accent_voice" />
         <Key android:codes="-3" android:keyLabel="@string/keyboardview_keycode_left" android:keyIcon="@drawable/ic_ime_left_arrow" />
-        <Key android:codes="-4" android:keyEdgeFlags="right" android:keyLabel="@string/keyboardview_keycode_right" android:keyIcon="@drawable/ic_ime_right_arrow" />
+        <Key android:codes="-4" android:keyLabel="@string/keyboardview_keycode_right" android:keyIcon="@drawable/ic_ime_right_arrow" />
+        <Key android:codes="61" android:keyLabel="=" android:keyEdgeFlags="right" />
     </Row>
 </Keyboard>
