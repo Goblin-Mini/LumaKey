@@ -21,7 +21,7 @@
   xmlns:leanbackime="http://schemas.android.com/apk/res-auto"
   xmlns:app="http://schemas.android.com/apk/res-auto">
     <LinearLayout android:id="@+id/keyboard_row" android:orientation="horizontal" android:clipChildren="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentLeft="true">
-        <com.EdS.LeanKeyboardF.addons.resize.ResizeableLeanbackKeyboardView android:id="@+id/main_keyboard" android:clipChildren="false" android:layout_width="wrap_content" android:layout_height="wrap_content" leanbackime:rowCount="5" leanbackime:columnCount="11" />
+        <com.EdS.LeanKeyboardF.addons.resize.ResizeableLeanbackKeyboardView android:id="@+id/main_keyboard" android:clipChildren="false" android:layout_width="wrap_content" android:layout_height="wrap_content" leanbackime:rowCount="5" leanbackime:columnCount="12" />
     </LinearLayout>
     <FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignTop="@id/keyboard_row" android:layout_alignBottom="@id/keyboard_row" android:layout_alignLeft="@id/keyboard_row" android:layout_alignRight="@id/keyboard_row">
         <com.EdS.LeanKeyboardF.ime.voice.RecognizerView android:id="@+id/voice" android:layout_gravity="center" android:visibility="invisible" android:layout_width="@dimen/recognizer_size" android:layout_height="@dimen/recognizer_size" />
