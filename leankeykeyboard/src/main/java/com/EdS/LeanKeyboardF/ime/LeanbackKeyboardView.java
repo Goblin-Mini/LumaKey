@@ -364,67 +364,35 @@ public class LeanbackKeyboardView extends FrameLayout {
      * @return index of the key
      */
     public int getNearestIndex(final float x, final float y) {
-        int result;
-        if (mKeys != null && mKeys.length != 0) {
-            // Focus can be restored while a view is being re-laid out (for
-            // example after switching the keyboard layer). Avoid dividing by
-            // zero before Android has supplied its measured size.
-            if (mColCount <= 0 || mRowCount <= 0) {
-                return 0;
-            }
-            float paddingLeft = (float) getPaddingLeft();
-            float paddingTop = (float) getPaddingTop();
-            float kbHeight = (float) (getMeasuredHeight() - getPaddingTop() - getPaddingBottom());
-            float kbWidth = (float) (getMeasuredWidth() - getPaddingLeft() - getPaddingRight());
-            if (kbHeight <= 0f || kbWidth <= 0f) {
-                return 0;
-            }
-            final int rows = getRowCount();
-            final int cols = getColCount();
-            final int indexVert = (int) ((y - paddingTop) / kbHeight * (float) rows);
-            if (indexVert < 0) {
-                result = 0;
-            } else {
-                result = indexVert;
-                if (indexVert >= rows) {
-                    result = rows - 1;
-                }
-            }
-
-            final int indexHoriz = (int) ((x - paddingLeft) / kbWidth * (float) cols);
-            int indexFull;
-            if (indexHoriz < 0) {
-                indexFull = 0;
-            } else {
-                indexFull = indexHoriz;
-                if (indexHoriz >= cols) {
-                    indexFull = cols - 1;
-                }
-            }
-
-            indexFull += mColCount * result;
-            result = indexFull;
-            if (indexFull > ASCII_PERIOD) { // key goes beyond space
-                if (indexFull < (ASCII_PERIOD + ASCII_PERIOD_LEN)) {  // key stays within space boundary
-                    result = ASCII_PERIOD;
-                }
-            }
-
-            indexFull = result;
-            if (result >= (ASCII_PERIOD + ASCII_PERIOD_LEN)) { // is key position after space?
-                indexFull = result - ASCII_PERIOD_LEN + 1;
-            }
-
-            if (indexFull < 0) {
-                return 0;
-            }
-
-            result = Math.max(0, Math.min(indexFull, mKeys.length - 1));
-        } else {
-            result = 0;
+        if (mKeys == null || mKeys.length == 0) {
+            return 0;
         }
 
-        return result;
+        // Rows are intentionally allowed to have different numbers of keys
+        // and different key widths (notably the wide space and URL keys).
+        // A grid based on columnCount therefore points at the wrong key when
+        // moving vertically from the last letter row. Use the real key bounds
+        // supplied by Android's Keyboard parser instead.
+        final float targetX = x - getPaddingLeft();
+        final float targetY = y - getPaddingTop();
+        int nearestIndex = 0;
+        double nearestScore = Double.MAX_VALUE;
+
+        for (int i = 0; i < mKeys.length; i++) {
+            final Key key = mKeys[i].key;
+            final float centerX = key.x + key.width / 2.0f;
+            final float centerY = key.y + key.height / 2.0f;
+            final double dx = centerX - targetX;
+            final double dy = centerY - targetY;
+            // Prefer the closest row first, then the key closest horizontally.
+            final double score = dy * dy * 4.0 + dx * dx;
+            if (score < nearestScore) {
+                nearestScore = score;
+                nearestIndex = i;
+            }
+        }
+
+        return nearestIndex;
     }
 
     public int getRowCount() {
